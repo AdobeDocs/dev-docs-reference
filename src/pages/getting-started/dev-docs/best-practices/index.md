@@ -22,6 +22,9 @@ description: Best practices and troubleshooting tips for migrating your document
   - Why:
     - File paths with unsupported characters will fail to deploy to EDS.
     - Filenames are stricter in that underscores, periods, and uppercase letters are not allowed. Folder names are more lenient in that it allows underscores and uppercase letters, but not periods. For consistency and ease of remembering, it's best to use kebab-case all around.
+- **Place site content in the right locations**:
+  - Markdown files under `src/pages` are treated as site pages.
+  - Keep repo docs (READMEs, contributor or authoring notes, scratch files) outside `src/pages`, e.g. a `README.md` at the repo root.
 - **Place assets in `src/pages` (and not static folder)**:
   - Remove images or pdf content from static folder and put in `src/pages` folder
   - Redocly spec files: YAML can be in `src/pages` or `static/`; JSON must be in `static/` only (JSON under `src/pages` fails deployment)
@@ -95,7 +98,7 @@ This is a sample description text for the superhero block.
   - Use `%2E` in place of the period before `md` in the path so the URL resolves
   - Example: `[README on GitHub](https://github.com/AdobeDocs/dev-docs-reference/blob/main/README%2Emd)` — use `%2E` instead of `.` before `md` in the path segment (not `...README.md`). We have a [ticket](https://jira.corp.adobe.com/browse/DEVSITE-2375) logged to fix this so you don't need to use this workaround
 - **Fix dead links**:
-  - `$npm run lint --dead-links-only`: lists dead links. Run to prevent 404s. Check your `package.json` file for more linting scripts
+  - Run `npm run lint -- --external-links-only --internal-links-only` to check internal and external links. Check your `package.json` file for more linting scripts
   - More information: [Linting Guide](../../../deploy/lint.md)
 
 ## Markdown Syntax Rules

@@ -1,8 +1,17 @@
-**Automated**: Runs on PRs and deploy when `src/pages/**` files change
+**Automated**: Runs on PRs into `main` when `src/pages/**` files change; the Staging and Deployment workflows do not run lint.
 
 **Manual**: `npm run lint`
 
 Validates markdown syntax, links, content structure, and Adobe style guidelines.
+
+### Require Lint Before Merging
+
+To block PRs that fail lint, require the check for your workflow version in the `main` ruleset:
+
+- v3 workflows: `validate / validate-pr`
+- v2-era repos using a local `lint.yml`: `lint`
+
+GitHub only offers checks that completed successfully in the repository within the past seven days. If the check isn't listed, open or update a PR into `main` and try again after the check passes. See [Troubleshooting required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
 
 ### Running the Linter
 
