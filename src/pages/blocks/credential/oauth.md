@@ -561,4 +561,4 @@ OAuth supports **EdgeCase**, **RestrictedAccess**, and **RequestAccessSide**.
 
 - [Credential Block](index.md) – Overview and credential types.
 - [Credential Block - API Key](api-key.md) – API key flow.
-- [Create Credentials](/getting_started/features/create-credentials/index.md) – Feature overview.
+- [Create Credentials](/getting-started/features/create-credentials/index.md) – Feature overview.
