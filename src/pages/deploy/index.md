@@ -64,6 +64,8 @@ Navigate to **Actions** > **Deployment** > **Run workflow** to access manual dep
 
 ### Manual Staging Deployment From a Branch
 
+Run [`npm run lint`](./lint.md) locally before running the Staging workflow and fix any errors; the workflow does not run lint.
+
 **Trigger:** GitHub Actions UI > Run workflow
 
 Navigate to **Actions** > **Staging** > **Run workflow** to access manual staging deployment options:
@@ -171,7 +173,7 @@ When deploying to the stage environment:
 
 2. **Create a pull request**
    - Request review from team members
-   - Your repo also comes with auto PR validators which will help your lint your files
+   - Lint checks the PR; see [when it runs and which check to require](./lint.md)
 
 3. **Merge to main**
    - Automatically triggers production deployment
