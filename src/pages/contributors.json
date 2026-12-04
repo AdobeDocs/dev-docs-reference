@@ -204,16 +204,18 @@
     {
       "page": "/blocks/credential/api-key",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/120194874?v=4",
         "https://avatars.githubusercontent.com/u/113968869?v=4"
       ],
-      "lastUpdated": "3/3/2026"
+      "lastUpdated": "12/4/2026"
     },
     {
       "page": "/blocks/credential/oauth",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/120194874?v=4",
         "https://avatars.githubusercontent.com/u/113968869?v=4"
       ],
-      "lastUpdated": "3/3/2026"
+      "lastUpdated": "12/4/2026"
     },
     {
       "page": "/blocks/details/",
@@ -419,10 +421,11 @@
     {
       "page": "/blocks/resources/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/120194874?v=4",
         "https://avatars.githubusercontent.com/u/136443815?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "11/17/2026"
+      "lastUpdated": "12/4/2026"
     },
     {
       "page": "/blocks/sidenav/",
@@ -652,16 +655,18 @@
     {
       "page": "/getting-started/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/120194874?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "2/12/2026"
+      "lastUpdated": "12/4/2026"
     },
     {
       "page": "/getting-started/analytics/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/120194874?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "2/12/2026"
+      "lastUpdated": "12/4/2026"
     },
     {
       "page": "/getting-started/dev-biz/",
