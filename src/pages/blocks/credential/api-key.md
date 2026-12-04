@@ -266,4 +266,4 @@ API key flow typically uses only **RestrictedAccess** and **Products**.
 
 - [Credential Block](index.md) – Overview and credential types.
 - [Credential Block - OAuth Flow](oauth.md) – OAuth server-to-server flow.
-- [Create Credentials](/getting_started/features/create-credentials/index.md) – Feature overview.
+- [Create Credentials](/getting-started/features/create-credentials/index.md) – Feature overview.

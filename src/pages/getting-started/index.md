@@ -38,5 +38,5 @@ Welcome to the Adobe Developer Website! This section will help you understand th
 |------|-------------|
 | [Search](search/index.md) | Best practices for optimizing your pages for DevSite Search and SEO |
 | [Analytics](analytics/index.md) | How to access and use Customer Journey Analytics (CJA) for tracking |
-| [Key Features](features/index.md) | Overview of platform features including Create Credentials, Private Beta sites, and Redocly API blocks |
+| Key Features | Overview of platform features including [Create Credentials](features/create-credentials/index.md), [Private Beta sites](features/private-sites/index.md), and [Redocly API blocks](features/redocly/index.md) |
 

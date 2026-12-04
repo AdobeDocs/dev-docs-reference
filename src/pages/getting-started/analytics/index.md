@@ -21,7 +21,7 @@ Steps to request access to Adobe Analytics (Must be logged onto VPN):
 2. Fill out this intake process requesting access to Adobe Corp and/or CJA with a stated use case of accessing data for the specific product team on the Global Production Suite of Adobe Analytics.
 [https://wiki.corp.adobe.com/display/DATAPLG/Use+Case+Intake+Process](https://wiki.corp.adobe.com/display/DATAPLG/Use+Case+Intake+Process)
     - Business Justification: The Adobe Developer Website (http://developer.adobe.com/) empowers product teams to build 3rd party Developer Experiences. The platform currently supports 60+ product team pages and 70+ microsites, with 6.9 million page views per year. I need access to the Customer Journey Analytics so we can access data and utilize data to make business decisions and assess trends so we may improve the Developer Experience for developers.
-3. Create a JIRA ticket in our backlog: [jira.corp.adobe.com/browse/ENB](jira.corp.adobe.com/browse/ENB)  Request access to  "Get tracking on developer.adobe.com" and any details if you have requested access to CJA. 
+3. Create a JIRA ticket in our backlog: [jira.corp.adobe.com/browse/ENB](https://jira.corp.adobe.com/browse/ENB)  Request access to  "Get tracking on developer.adobe.com" and any details if you have requested access to CJA.
 
 ## Steps to request access to CJA:
 
