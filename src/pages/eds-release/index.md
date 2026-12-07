@@ -3,7 +3,7 @@ title: EDS Release Notes
 description: Release notes and changelog for Edge Delivery Services updates on the Adobe Developer Website, including new features, bug fixes, and improvements.
 ---
 
-## 12/4/26 EDS Release:
+## 12/7/26 EDS Release:
 
 - **Fix:** Aligned code line numbers in Tab blocks [DEVSITE-2637](https://jira.corp.adobe.com/browse/DEVSITE-2637)
 - **Fix:** Restored the default gray background for DevBiz tables [DEVSITE-1938](https://jira.corp.adobe.com/browse/DEVSITE-1938)
