@@ -5,6 +5,13 @@ description: Release notes and changelog for Edge Delivery Services updates on t
 
 # EDS Release Notes
 
+## 12/7/26 EDS Release:
+
+- **Fix:** Aligned code line numbers in Tab blocks [DEVSITE-2637](https://jira.corp.adobe.com/browse/DEVSITE-2637)
+- **Fix:** Restored the default gray background for DevBiz tables [DEVSITE-1938](https://jira.corp.adobe.com/browse/DEVSITE-1938)
+- **Fix:** Updated product icons [DEVSITE-2776](https://jira.corp.adobe.com/browse/DEVSITE-2776)
+- **Fix:** Wrapped long code blocks in AI Assistant responses [ADPGENAI-297](https://jira.corp.adobe.com/browse/ADPGENAI-297)
+
 ## 11/24/26 EDS Release:
 
 - **Fix:** Superhero contrast, background and icon fixes [DEVSITE-2636](https://jira.corp.adobe.com/browse/DEVSITE-2636)
