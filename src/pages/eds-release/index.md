@@ -5,6 +5,12 @@ description: Release notes and changelog for Edge Delivery Services updates on t
 
 # EDS Release Notes
 
+## 12/9/26 EDS Release:
+
+- **Fix:** Restored fragment images that were missing their site prefix [DEVSITE-2824](https://jira.corp.adobe.com/browse/DEVSITE-2824) [DEVSITE-2825](https://jira.corp.adobe.com/browse/DEVSITE-2825)
+- **Fix:** Kept the feedback bar dismissible after voting [DEVSITE-2809](https://jira.corp.adobe.com/browse/DEVSITE-2809)
+- **Fix:** Restored product-specific Get credentials instructions for returning users [DEVSITE-2377](https://jira.corp.adobe.com/browse/DEVSITE-2377)
+
 ## 12/7/26 EDS Release:
 
 - **Fix:** Aligned code line numbers in Tab blocks [DEVSITE-2637](https://jira.corp.adobe.com/browse/DEVSITE-2637)
