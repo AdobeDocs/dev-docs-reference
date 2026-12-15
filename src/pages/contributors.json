@@ -1,7 +1,7 @@
 {
-  "total": 95,
+  "total": 96,
   "offset": 0,
-  "limit": 95,
+  "limit": 96,
   "data": [
     {
       "page": "/",
@@ -589,9 +589,17 @@
     {
       "page": "/blocks/table/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/1828494?v=4",
         "https://avatars.githubusercontent.com/u/120194874?v=4"
       ],
-      "lastUpdated": "3/27/2026"
+      "lastUpdated": "12/15/2026"
+    },
+    {
+      "page": "/blocks/table/block-example",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/1828494?v=4"
+      ],
+      "lastUpdated": "12/15/2026"
     },
     {
       "page": "/blocks/topnav/",
