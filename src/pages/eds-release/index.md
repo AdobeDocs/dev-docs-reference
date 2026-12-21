@@ -5,6 +5,14 @@ description: Release notes and changelog for Edge Delivery Services updates on t
 
 # EDS Release Notes
 
+## 12/21/26 EDS Release:
+
+- **Feat:** Added a pull-quote variant to Carousel [DEVSITE-2810](https://jira.corp.adobe.com/browse/DEVSITE-2810)
+- **Feat:** Added a Jump to latest button to AI Assistant [ADPGENAI-340](https://jira.corp.adobe.com/browse/ADPGENAI-340)
+- **Feat:** Added a filterable Changelog block [DEVSITE-2726](https://jira.corp.adobe.com/browse/DEVSITE-2726)
+- **Feat:** Added left-aligned and narrower layouts to Image Text [DEVSITE-2812](https://jira.corp.adobe.com/browse/DEVSITE-2812)
+- **Fix:** Hid the navigation dot on single-slide carousels [DEVSITE-2863](https://jira.corp.adobe.com/browse/DEVSITE-2863)
+
 ## 12/9/26 EDS Release:
 
 - **Fix:** Restored fragment images that were missing their site prefix [DEVSITE-2824](https://jira.corp.adobe.com/browse/DEVSITE-2824) [DEVSITE-2825](https://jira.corp.adobe.com/browse/DEVSITE-2825)
