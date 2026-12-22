@@ -5,6 +5,12 @@ description: Release notes and changelog for Edge Delivery Services updates on t
 
 # EDS Release Notes
 
+## 12/22/26 EDS Release:
+
+- **Fix:** Restored external links in Info Cards [DEVSITE-2865](https://jira.corp.adobe.com/browse/DEVSITE-2865)
+- **Fix:** Kept Info Cards from becoming fully clickable when only the body text has a link [DEVSITE-2867](https://jira.corp.adobe.com/browse/DEVSITE-2867)
+- **Fix:** Styled bold standalone links as buttons in tabs, left-aligned vertical tab labels, and made long tab lists scrollable [DEVSITE-2760](https://jira.corp.adobe.com/browse/DEVSITE-2760) [DEVSITE-2761](https://jira.corp.adobe.com/browse/DEVSITE-2761) [DEVSITE-2866](https://jira.corp.adobe.com/browse/DEVSITE-2866)
+
 ## 12/21/26 EDS Release:
 
 - **Feat:** Added a pull-quote variant to Carousel [DEVSITE-2810](https://jira.corp.adobe.com/browse/DEVSITE-2810)
