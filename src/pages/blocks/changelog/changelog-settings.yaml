@@ -1,0 +1,63 @@
+# changelog-settings.yaml
+# Configuration and filter metadata for the sample Changelog component.
+# Keep module and kind options synchronized with changelog-data.yaml.
+
+page:
+  title: "Changelog"
+  description: "Sample release notes demonstrating all features of the Changelog component, with the newest release first."
+
+kinds:
+  release: "Product release"
+  docs: "Docs update"
+  maintenance: "Maintenance"
+
+archive:
+  enabled: true
+  label: "Older releases"
+  description: "Previously released versions"
+
+  groups:
+    - id: "pre-2025"
+      label: "Legacy v1.x"
+      applies_to:
+        before_year: 2025
+      hint: "Legacy releases before v2 aren't tagged by module or change type."
+
+filters:
+  - id: module
+    label: "Module"
+    allLabel: "All modules"
+    options:
+      - id: api
+        label: "REST API"
+      - id: auth
+        label: "Authentication"
+      - id: cli
+        label: "CLI"
+      - id: sdk
+        label: "JavaScript SDK"
+      - id: webhooks
+        label: "Webhooks"
+      - id: core
+        label: "Core & Config"
+
+  - id: type
+    label: "Type of change"
+    control: pills
+    allLabel: "All types"
+    field: type
+    options:
+      - id: breaking
+        label: "Breaking"
+      - id: removed
+        label: "Removed"
+      - id: deprecated
+        label: "Deprecated"
+      - id: new
+        label: "New"
+      - id: improved
+        label: "Improved"
+      - id: fixed
+        label: "Fixed"
+      - id: docs
+        label: "Docs"

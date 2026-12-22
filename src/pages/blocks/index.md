@@ -70,6 +70,11 @@ Content cards in grid layouts.
 
 ### [Wide Variant](cards/cards-wide.md) - Cards with a wide image
 
+### [Changelog](changelog/index.md)
+
+Filterable, searchable release notes backed by YAML files.
+- [Live Example](changelog/example.md) - Interactive changelog demo
+
 ### [Code](code/index.md)
 
 Markdown code snippet with syntax.
