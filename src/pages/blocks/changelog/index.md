@@ -1,11 +1,11 @@
 ---
 title: Changelog Block
-description: Display filterable, searchable product release notes backed by structured YAML files using the Changelog component.
+description: Display filterable product release notes backed by structured YAML files using the Changelog component.
 ---
 
 # Changelog Block
 
-Display interactive, filterable, and searchable release notes backed by structured YAML files using the `<Changelog>` component. See the [Live Changelog Example](example.md) to preview the rendered component.
+Display interactive, filterable release notes backed by structured YAML files using the `<Changelog>` component. See the [Live Changelog Example](example.md) to preview the rendered component.
 
 ## Syntax
 
@@ -15,8 +15,8 @@ Display interactive, filterable, and searchable release notes backed by structur
 
 ## Parameters
 
-- **metadata**: Relative or absolute path to the settings YAML file (for example, `./changelog-settings.yaml`) that defines page metadata, release kind labels, archive rules, and filter controls.
-- **content**: Relative or absolute path to the data YAML file (for example, `./changelog-data.yaml`) that contains module definitions, optional RSS feed configuration, and release entries.
+- **content** *(required)*: Relative or absolute path to the data YAML file (for example, `./changelog-data.yaml`) that contains module definitions, optional RSS feed configuration, and release entries.
+- **metadata** *(optional)*: Relative or absolute path to the settings YAML file (for example, `./changelog-settings.yaml`) that defines page metadata, release kind labels, archive rules, and filter controls. Required to enable the filter bar; if omitted, the component renders releases with the filter bar disabled.
 
 ## Architecture Overview
 
@@ -30,13 +30,12 @@ The Changelog component decouples **release content authoring** from **UI presen
 
 When the page loads, the Changelog decorator automatically:
 
-1. Fetches both YAML files asynchronously.
-2. Derives **Year** and **Month** filter options from release dates.
-3. Renders the interactive filter bar (Year, Month, Type pills, and an optional Module dropdown).
-4. Provides real-time instant search across versions, descriptions, and code snippets.
-5. Groups releases chronologically with deep-link anchor IDs (such as `#2-4-0`).
-6. Highlights attached code snippets with Prism.js.
-7. Collapses historical releases into a configurable Archive section.
+1. Fetches the release data YAML file (and the settings YAML file, if `metadata` is provided) asynchronously.
+2. Populates **Year** filter options dynamically from non-archived release dates and provides a fixed **Month** filter across all 12 months.
+3. Renders the interactive filter bar (Year, Month, Type pills, and an optional Module dropdown) when `metadata` is configured, and saves active filters in the URL so readers can share a filtered view by copying the page URL.
+4. Groups releases chronologically with deep-link anchor IDs.
+5. Highlights attached code snippets with Prism.js.
+6. Collapses historical releases into a configurable Archive section.
 
 ## Quick Reference: Mandatory vs. Optional Fields
 
@@ -47,10 +46,10 @@ Only 4 fields are required to publish a standard release entry: `version`, `date
 | Field | Level | Type | Required | Purpose |
 | :--- | :--- | :--- | :---: | :--- |
 | `modules` | Root | map | Optional | Map of module IDs to display labels (for example, `auth: Authentication`). |
-| `rssfeed` | Root | string | Optional | URL to an RSS/Atom XML feed surfaced by the component. |
+| `rssfeed` | Root | string | Optional | RSS feed URL displayed by the component and used by the shared RSS generation workflow as the output path (must resolve to an `.xml` file under `src/pages/` for generation). |
 | `releases` | Root | array | **Yes** | Ordered list of release entries (newest first). |
 | `version` | Release | string | **Yes**\* | Version string (for example, `2.4.0`). Powers card headings and anchor IDs. |
-| `date` | Release | string (`YYYY-MM-DD`) | **Yes** | ISO release date. Powers sorting and automatic Year/Month filters. |
+| `date` | Release | string (`YYYY-MM-DD`) | **Yes** | ISO release date. Powers sorting, archive grouping, and Year/Month filtering (Year options come from non-archived release dates; Month uses a fixed list of all 12 months). |
 | `changes` | Release | array | **Yes**\*\* | List of individual change items in the release. |
 | `kind` | Release | string | Optional | Category badge next to the version (matches `kinds` in settings). |
 | `title` | Release | string | Optional | Headline for major releases (for example, `"Platform v2"`). |
@@ -87,7 +86,7 @@ releases:
         text: "Resolved an issue where session tokens expired unexpectedly."
 ```
 
-4. Save the file. The Changelog UI automatically registers the new version, updates Year and Month filters, and renders the release card.
+4. Save the file. The Changelog UI automatically registers the new version, updates **Year** filter options if a new non-archived year is introduced, and renders the release card.
 
 ## `changelog-data.yaml` Schema & Field Reference
 
@@ -98,11 +97,15 @@ modules:                      # [OPTIONAL] Module ID -> display label map
   api: REST API
   auth: Authentication
 
-rssfeed: "https://example.com/feed.xml"  # [OPTIONAL] RSS feed URL
+rssfeed: "https://raw.githubusercontent.com/<org>/<repo>/refs/heads/main/src/pages/feed.xml"  # [OPTIONAL] RSS feed URL
 
 releases:                     # [MANDATORY] Ordered list of releases (newest first)
   - ...
 ```
+
+<InlineAlert slots="text" variant="info" />
+
+**Optional `rssfeed` configuration:** `rssfeed` is only needed if you want to provide an RSS feed for changelog subscribers—otherwise, you can omit it. When `rssfeed` is set, the component displays a **Subscribe to RSS** button pointing to that URL, and the shared RSS generation workflow automatically updates the feed file whenever `changelog-data.yaml` changes. Because the workflow also uses `rssfeed` as the generated feed's output path, the URL must resolve to an `.xml` file inside this repository's `src/pages/` directory (for example, `https://raw.githubusercontent.com/<org>/<repo>/refs/heads/main/src/pages/feed.xml`).
 
 ### Release-Level Fields
 
@@ -211,14 +214,14 @@ filters:
 
 ### Optional Modules Behavior
 
-- **When `modules` is omitted**: No module tags render on change cards, and the **Module** dropdown filter is hidden automatically. The UI continues to work with Year, Month, Type pills, and Search.
+- **When `modules` is omitted**: No module tags render on change cards, and the **Module** dropdown filter is hidden automatically. The UI continues to work with Year, Month, and Type pills.
 - **When `modules` is included**: Module tags render beside each change, and the **Module** filter dropdown appears in the filter bar. Keep `modules` keys in `changelog-data.yaml` synchronized with the `module` filter options in `changelog-settings.yaml`.
 
 ### Automatic Year & Month Filtering
 
 <InlineAlert slots="text" variant="help" />
 
-Year and Month filters are derived automatically from the `date` field (`YYYY-MM-DD`) of every entry in `changelog-data.yaml`. Do not hardcode year or month lists in `changelog-settings.yaml`.
+Do not hardcode year or month lists in `changelog-settings.yaml`: **Year** filter options are derived automatically from the `date` field (`YYYY-MM-DD`) of non-archived entries in `changelog-data.yaml` (after archived releases are excluded), while the **Month** filter uses a fixed list of all 12 months.
 
 ### Multi-line Code Formatting
 

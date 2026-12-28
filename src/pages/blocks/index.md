@@ -72,7 +72,7 @@ Content cards in grid layouts.
 
 ### [Changelog](changelog/index.md)
 
-Filterable, searchable release notes backed by YAML files.
+Filterable release notes backed by YAML files.
 - [Live Example](changelog/example.md) - Interactive changelog demo
 
 ### [Code](code/index.md)
