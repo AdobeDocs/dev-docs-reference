@@ -1,0 +1,116 @@
+# Sample release data for the Changelog component.
+# See https://developer.adobe.com/dev-docs-reference/blocks/changelog/ for the full schema reference.
+
+modules:
+  api: REST API
+  auth: Authentication
+  cli: CLI
+  sdk: JavaScript SDK
+  webhooks: Webhooks
+  core: Core & Config
+
+releases:
+
+  - version: 2.4.0
+    date: 2026-11-18
+    kind: release
+    title: "OAuth 2.1 & Batch Webhooks"
+    changes:
+      - type: new
+        modules: [auth, api]
+        text: "Added PKCE support for OAuth 2.1 authorization flows via [`createAuthClient()`](../code/index.md)."
+        list: |
+          [Authentication overview](https://developer.adobe.com/)
+          [Code block reference](../code/index.md)
+        language: js
+        code: |
+          import { createAuthClient } from "@example/platform-sdk";
+
+          const auth = createAuthClient({
+            clientId: "<CLIENT_ID>",
+            usePKCE: true,
+          });
+
+          const token = await auth.exchangeCode(authorizationCode);
+      - type: improved
+        modules: [webhooks]
+        text: "Webhook deliveries now support batching up to **50 events** per payload with exponential backoff retries."
+
+  - version: 2.3.2
+    date: 2026-10-05
+    kind: release
+    changes:
+      - type: fixed
+        modules: [sdk]
+        text: "Resolved a race condition where concurrent token refreshes could trigger duplicate `401` retry callbacks."
+      - type: docs
+        modules: [cli]
+        text: "Added interactive examples to the [CLI reference](../codeblock/index.md) for local environment profiles."
+
+  - version: 2.3.0
+    date: 2026-08-19
+    kind: release
+    changes:
+      - type: deprecated
+        modules: [api]
+        text: "Legacy `v1/tokens` endpoint is deprecated and scheduled for removal in `3.0.0`."
+        action: "Migrate token generation requests to `POST /v2/oauth/token`."
+      - type: removed
+        modules: [cli]
+        text: "Removed the `--insecure-skip-verify` flag from `cli deploy` for production targets."
+        action: "Configure a valid TLS certificate bundle with `--ca-cert`."
+        open: true
+
+  - version: 2.2.1
+    date: 2026-05-12
+    kind: maintenance
+    changes:
+      - type: fixed
+        modules: [core]
+        text: "General performance improvements, dependency updates, and telemetry fixes."
+
+  - version: 2.1.0
+    date: 2025-11-03
+    kind: docs
+    changes:
+      - type: docs
+        modules: [sdk, webhooks]
+        text: "Published webhook signature verification guide and sample YAML configuration."
+        language: yaml
+        code: |
+          webhooks:
+            endpoint: "https://api.example.com/events"
+            signing_secret: "${WEBHOOK_SECRET}"
+            events:
+              - "user.created"
+              - "deployment.completed"
+
+  - version: 2.0.0
+    date: 2025-04-15
+    kind: release
+    title: "Platform v2"
+    changes:
+      - type: breaking
+        modules: [auth]
+        text: "Renamed `initSession()` to `authenticate()` and moved callback handlers into the options object."
+        action: "Update all `initSession()` calls to `authenticate({ onSuccess, onError })`."
+      - type: new
+        modules: [cli]
+        text: "Introduced the `platform-cli` binary with zero-config local previews."
+        language: bash
+        code: |
+          npm install -g @example/platform-cli
+          platform-cli dev --port 3000
+
+  # Pre-2025 releases: summarized legacy entries grouped under the archive section.
+
+  - version: 1.8.0
+    date: 2024-09-20
+    kind: release
+    summary: "Added webhook signature verification and Node.js 20 runtime support."
+
+  - version: 1.0.0
+    date: 2024-02-10
+    kind: release
+    summary: "Initial public release of the REST API, CLI, and JavaScript SDK."
+    breaking: true
