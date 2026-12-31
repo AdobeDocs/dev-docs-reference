@@ -64,11 +64,10 @@ To configure credentials for your integration, see [Authentication][2].
     - Example: [https://github.com/AdobeDocs/adp-devsite-github-actions-test/blob/main/src/pages/test/test-hr-0.md?plain=1#L13](https://github.com/AdobeDocs/adp-devsite-github-actions-test/blob/main/src/pages/test/test-hr-0.md?plain=1#L13)
     - This will have to open the external link manually.
 - **Config paths**:
-  - Use absolute prod path for home 
+  - For the home link, use the absolute production URL:
     - e.g. `[Home](https://developer.adobe.com/your-product/)`
-  - Relative paths should be relative to path prefix and not start with "/"
+  - For relative links, use paths relative to the path prefix and don't start with `/`:
     - e.g.  `[Getting Started](guides/getting-started/index.md)`
-    - In HTML, paths that start with '/' are treated as relative to domain. However, DevDocs doesn't handle this yet.
   - Landing page (the page of the path-prefix) will not have side nav.
   - On any parent section page (like `/guides/`, `/community/`, etc.), the sidebar navigation automatically displays all the child pages within that section. For example, in the config.md, if there is any subpages (eg. /guides/code-contribution) which is within the same parent section, the sidenav will show up.  This contextual sidebar appears for any page that has sub-pages, helping users easily navigate through related content without having to go back to higher-level pages.
     - Example: [https://developer-stage.adobe.com/dev-docs-reference/blocks/](https://developer-stage.adobe.com/dev-docs-reference/blocks/)
